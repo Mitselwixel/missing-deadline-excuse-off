@@ -9,7 +9,16 @@ EXCUSE = (
 )
 
 
+def _validate() -> None:
+    """Keep the entry in format: one line, a short excuse, no extra output."""
+    words = EXCUSE.split()
+    assert "\n" not in EXCUSE, "excuse must be a single line"
+    assert 20 <= len(words) <= 30, f"excuse must be 20-30 words, got {len(words)}"
+    assert len(EXCUSE) <= 280, "excuse must fit one short line"
+
+
 def main() -> None:
+    _validate()
     print(EXCUSE)
 
 
